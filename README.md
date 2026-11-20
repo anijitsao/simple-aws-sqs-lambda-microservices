@@ -10,6 +10,10 @@ All _logs_ for the function is kept in [AWS Cloudwatch](https://aws.amazon.com/c
 
 To use the code in this example you **must** have an valid [AWS account](https://aws.amazon.com/account/) and necessary [AWS IAM](https://aws.amazon.com/iam/) roles and _programmatic access_ to an user. You should **also** have an [AWS Simple Email Service ](https://aws.amazon.com/ses/) _Identity_ for sending Emails.
 
+
+![Node JS](https://img.shields.io/badge/Node_JS-22.1.3-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![Serverless Framework](https://img.shields.io/badge/Serverless_Framework-3.17.2-FD5750?logo=serverless) ![npm](https://img.shields.io/badge/npm-10.1.3-00CA8E?logo=npm) ![MongoDB](https://img.shields.io/badge/Mongo_DB-4.2.2-green?logo=mongodb) ![Dotenv](https://img.shields.io/badge/Dotenv-15.0.3-ECDF3F?logo=dotenv) ![AWS SDK](https://img.shields.io/badge/AWS_SDK-3.131.0-61DAFB?logo=aws)
+
+
 ## Features
 
 1. [AWS Lambda](https://aws.amazon.com/lambda/) functions using [NodeJS](https://nodejs.org/en/docs/)
