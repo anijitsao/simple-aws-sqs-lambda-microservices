@@ -16,7 +16,7 @@ To use the code in this example you **must** have an valid [AWS account](https:/
 
 ## Features
 
-1. [AWS Lambda](https://aws.amazon.com/lambda/) functions using [NodeJS](https://nodejs.org/en/docs/)
+1. [AWS Lambda](https://aws.amazon.com/lambda/) functions are written using [NodeJS](https://nodejs.org/en/docs/).
 2. Functions are written using latest version of [AWS SDK JavaScript v3](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/welcome.html) with all **ES6+** syntaxes like Promises, `async/await`.
 
 <ol start="3">
