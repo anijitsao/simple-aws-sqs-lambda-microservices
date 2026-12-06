@@ -37,7 +37,6 @@ provider:
     AWS_SECRET_ACCESS_KEY: ${env:AWS_SECRET_ACCESS_KEY}
     AWS_REGION: ${env:AWS_REGION}
 
-
 functions:
   fileUpload:
     handler: src/services/bucket/fileUpload.fileUploadHandler
@@ -76,3 +75,8 @@ functions:
     events:
       - sqs:
           arn: arn:aws:sqs:ap-south-1:657149196530:simple-fifo-queue.fifo
+
+  docs:
+    handler: src/services/docs/servedocs.handler
+    events:
+      - httpApi: GET /docs

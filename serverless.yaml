@@ -73,3 +73,7 @@ functions:
     events:
       - sqs:
           arn: arn:aws:sqs:ap-south-1:657149196530:simple-fifo-queue.fifo
+  docs:
+    handler: src/services/docs/servedocs.handler
+    events:
+      - httpApi: GET /docs
