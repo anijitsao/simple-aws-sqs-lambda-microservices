@@ -11,7 +11,7 @@ export async function fileUploadHandler(event) {
   try {
     // check if the bucket is present
     let ifBucketExist = await checkIfBucketExists(
-      process.env.FILE_UPLOAD_BUCKET
+      process.env.FILE_UPLOAD_BUCKET,
     );
     let bucketCreated = false;
 
@@ -37,7 +37,11 @@ export async function fileUploadHandler(event) {
     };
     return sendResponse(process.env.SUCCESS_CODE, res);
   } catch (error) {
-    const res = { message: "Unable to access the Bucket", error };
+    console.log("Error in file upload", error);
+    const res = {
+      message: "Unable to access the Bucket",
+      error: error.message,
+    };
     return sendResponse(process.env.ERROR_CODE, res);
   }
 }
