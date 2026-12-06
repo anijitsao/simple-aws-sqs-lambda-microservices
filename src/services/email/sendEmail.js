@@ -2,9 +2,9 @@
 import { SendEmailCommand } from "@aws-sdk/client-ses";
 
 // local dependencies
-import { emailClient } from "../libs/emailClient.js";
-import { listGenericIdentities } from "../helpers/listGenericEmailIdentities.js";
-import { sampleEmailTemplate } from "../helpers/generateTemplates.js";
+import { emailClient } from "../../libs/email.client.js";
+import { listGenericIdentities } from "../../utils/email.utils.js";
+import { sampleEmailTemplate } from "../../utils/templates.util.js";
 
 export async function sendEmailHandler(event) {
   try {
@@ -24,7 +24,7 @@ export async function sendEmailHandler(event) {
               Charset: "UTF-8",
               Data: sampleEmailTemplate.emailContent.replace(
                 "{{orderId}}",
-                event.orderId
+                event.orderId,
               ),
             },
           },
@@ -39,7 +39,7 @@ export async function sendEmailHandler(event) {
 
       // sending the Email
       const emailData = await emailClient.send(
-        new SendEmailCommand(emailParams)
+        new SendEmailCommand(emailParams),
       );
 
       return;

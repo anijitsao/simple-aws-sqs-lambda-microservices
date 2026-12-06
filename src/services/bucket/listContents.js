@@ -2,8 +2,8 @@
 import { ListObjectsCommand } from "@aws-sdk/client-s3";
 
 // local dependencies
-import { sendResponse } from "../helpers/sendResponse.js";
-import { s3Ops } from "../libs/s3Client.js";
+import { sendResponse } from "../../utils/response.utils.js";
+import { s3Ops } from "../../libs/s3.client.js";
 
 export async function listContentsHandler(event) {
   // if userId is available list only the users folder content

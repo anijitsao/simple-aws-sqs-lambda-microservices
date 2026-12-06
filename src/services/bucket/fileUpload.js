@@ -2,13 +2,12 @@
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 
 // local dependencies
-import { s3Ops } from "../libs/s3Client.js";
-import { checkIfBucketExists } from "../helpers/checkBucketExists.js";
-import { createBucket } from "../helpers/createBucket.js";
-import { sendResponse } from "../helpers/sendResponse.js";
+import { s3Ops } from "../../libs/s3.client.js";
+import { checkIfBucketExists, createBucket } from "../../utils/bucket.utils.js";
+import { sendResponse } from "../../utils/response.utils.js";
 
 export async function fileUploadHandler(event) {
-  const { fileName, fileContents, userId } = JSON.parse(event.body);
+  const { fileName, fileContents, userId } = JSON.parse(event?.body);
   try {
     // check if the bucket is present
     let ifBucketExist = await checkIfBucketExists(

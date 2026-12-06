@@ -1,7 +1,6 @@
 // local dependencies
-import { sendResponse } from "../helpers/sendResponse.js";
-import { listAllQueues } from "../helpers/listQueuesHelper.js";
-import { addMessageToQueue } from "../helpers/addMessageToQueueHelper.js";
+import { sendResponse } from "../../utils/response.utils.js";
+import { listAllQueues, addMessageToQueue } from "../../utils/queue.utils.js";
 
 export async function sendMessageQueueHandler(event) {
   try {
@@ -34,9 +33,22 @@ export async function sendMessageQueueHandler(event) {
         message: "Purchase Data is Missing",
       });
     }
+    const { itemPurchased, storeName } = messageReceived;
+
+    const messageAttributes = {
+      StoreName: {
+        DataType: "String",
+        StringValue: storeName,
+      },
+      PurchasedTime: {
+        DataType: "String",
+        StringValue: new Date().toISOString(),
+      },
+    };
     const addMessageData = await addMessageToQueue(
-      messageReceived,
-      appQueueUrl
+      messageAttributes,
+      itemPurchased,
+      appQueueUrl,
     );
     const res = {
       appQueueUrl,

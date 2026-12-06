@@ -2,7 +2,7 @@
 import { ListIdentitiesCommand } from "@aws-sdk/client-ses";
 
 // local dependencies
-import { emailClient } from "../libs/emailClient.js";
+import { emailClient } from "../libs/email.client.js";
 
 export async function listGenericIdentities() {
   try {

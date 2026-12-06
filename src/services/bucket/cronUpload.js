@@ -1,8 +1,8 @@
 // this lambda will upload file in interval when deployed
 
 // local dependencies
-import { fileUploadHandler } from "./fileUploadService.js";
-export async function cronFileUploadServiceHandler(event) {
+import { fileUploadHandler } from "./fileUpload.js";
+export async function cronFileUploadHandler(event) {
   // setting file name based on current date time
   const currentTime = new Date();
   const fileName = `${currentTime.toISOString()}.txt`;

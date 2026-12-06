@@ -1,6 +1,6 @@
 // local dependencies
-import { sendEmailHandler } from "./sendEmailService.js";
-import { fileUploadHandler } from "./fileUploadService.js";
+import { sendEmailHandler } from "../email/sendEmail.js";
+import { fileUploadHandler } from "../bucket/fileUpload.js";
 
 export async function receiveMessageQueueHandler(event) {
   console.log("SQS Event received\n", event);

@@ -1,6 +1,5 @@
 const greetingHandler = async (event) => {
-  // a simple return statement without any status code
-  // default status is 200 I believe
+  // a simple return statement without any status code (default 200)
   // and headers will be part of the response, not in response headers
   return {
     headers: {
@@ -9,6 +8,7 @@ const greetingHandler = async (event) => {
       "x-frame-options": "DENY",
     },
     message: "Hello World from Lambda!!",
+    body: "Sample Greeting",
     event,
   };
 };
