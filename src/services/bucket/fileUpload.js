@@ -35,7 +35,7 @@ export async function fileUploadHandler(event) {
         url: `https://${process.env.FILE_UPLOAD_BUCKET}.s3.${process.env.REGION}.${process.env.AMAZON_URL}/${params.Key}`,
       },
     };
-    return sendResponse(process.env.SUCCESS_CODE, res);
+    return sendResponse(process.env.SUCCESS_CODE, { data: res });
   } catch (error) {
     console.log("Error in file upload", error);
     const res = {

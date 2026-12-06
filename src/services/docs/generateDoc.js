@@ -3,21 +3,17 @@ import z from "zod";
 import { createDocument } from "zod-openapi";
 
 import {
-  loginFailedSchema,
-  loginReqSchema,
-  loginResSchema,
-} from "../../schemas/login.schema.js";
+  fileUploadReqSchema,
+  fileUploadResSchema,
+  failureSchema,
+  getContentsResSchema,
+  greetUserReqSchema,
+  greetUserResSchema,
+} from "../../schemas/bucket.schema.js";
 import {
-  createUserReqSchema,
-  createUserResSchema,
-  deleteUserReqSchema,
-  deleteUserResSchema,
-  ForbiddenRespSchema,
-  getUsersFailedSchema,
-  getUsersResSchema,
-  updateUserReqSchema,
-  updateUserResSchema,
-} from "../../schemas/user.schema.js";
+  sendMessageReqSchema,
+  sendMessageResSchema,
+} from "../../schemas/queue.schema.js";
 
 const jobId = z.string().meta({
   description: "A unique identifier for a job",
@@ -33,153 +29,119 @@ const title = z.string().meta({
 const document = createDocument({
   openapi: "3.1.0",
   info: {
-    title: "User Sticker API",
+    title: "AWS Lambda REST APIs",
     version: "1.1.0",
   },
-  components: {
-    securitySchemes: {
-      bearerAuth: {
-        type: "http",
-        scheme: "bearer",
-        bearerFormat: "JWT", // Optional hint for token format
-      },
-    },
-  },
   paths: {
-    "/login": {
+    "/upload": {
       post: {
         requestBody: {
           content: {
-            "application/json": { schema: loginReqSchema },
+            "application/json": { schema: fileUploadReqSchema },
           },
         },
         responses: {
           200: {
             description: "200 OK",
             content: {
-              "application/json": { schema: loginResSchema },
+              "application/json": { schema: fileUploadResSchema },
             },
           },
           400: {
             description: "400 Bad Request",
             content: {
-              "application/json": { schema: loginFailedSchema },
+              "application/json": { schema: failureSchema },
+            },
+          },
+          500: {
+            description: "500 Internal Server Error",
+            content: {
+              "application/json": { schema: failureSchema },
             },
           },
         },
       },
     },
-    "/getallusers": {
+    "/getcontents": {
       get: {
         // Require the bearerAuth scheme for this endpoint
-        security: [{ bearerAuth: [] }],
         responses: {
           200: {
             description: "200 OK",
             content: {
-              "application/json": { schema: getUsersResSchema },
+              "application/json": { schema: getContentsResSchema },
             },
           },
           400: {
             description: "400 Bad Request",
             content: {
-              "application/json": { schema: getUsersFailedSchema },
+              "application/json": { schema: failureSchema },
             },
           },
-          403: {
-            description: "403 Forbidden",
+          500: {
+            description: "500 Internal Server Error",
             content: {
-              "application/json": { schema: ForbiddenRespSchema },
+              "application/json": { schema: failureSchema },
             },
           },
         },
       },
     },
-    "/adduser": {
+    "/greeting": {
       post: {
         // Require the bearerAuth scheme for this endpoint
-        security: [{ bearerAuth: [] }],
         requestBody: {
           content: {
-            "application/json": { schema: createUserReqSchema },
+            "application/json": { schema: greetUserReqSchema },
           },
         },
         responses: {
           200: {
             description: "200 OK",
             content: {
-              "application/json": { schema: createUserResSchema },
+              "application/json": { schema: greetUserResSchema },
             },
           },
           400: {
             description: "400 Bad Request",
             content: {
-              "application/json": { schema: getUsersFailedSchema },
+              "application/json": { schema: failureSchema },
             },
           },
-          403: {
-            description: "403 Forbidden",
+          500: {
+            description: "500 Internal Server Error",
             content: {
-              "application/json": { schema: ForbiddenRespSchema },
+              "application/json": { schema: failureSchema },
             },
           },
         },
       },
     },
-    "/deleteuser": {
-      delete: {
-        security: [{ bearerAuth: [] }],
-        requestParams: {
-          query: deleteUserReqSchema,
-        },
-        responses: {
-          200: {
-            description: "200 OK",
-            content: {
-              "application/json": { schema: deleteUserResSchema },
-            },
-          },
-          400: {
-            description: "400 Bad Request",
-            content: {
-              "application/json": { schema: getUsersFailedSchema },
-            },
-          },
-          403: {
-            description: "403 Forbidden",
-            content: {
-              "application/json": { schema: ForbiddenRespSchema },
-            },
-          },
-        },
-      },
-    },
-    "/updateuser": {
-      put: {
-        security: [{ bearerAuth: [] }],
 
+    "/sendMessage": {
+      post: {
         requestBody: {
           content: {
-            "application/json": { schema: updateUserReqSchema },
+            "application/json": { schema: sendMessageReqSchema },
           },
         },
         responses: {
           200: {
             description: "200 OK",
             content: {
-              "application/json": { schema: updateUserResSchema },
+              "application/json": { schema: sendMessageResSchema },
             },
           },
           400: {
             description: "400 Bad Request",
             content: {
-              "application/json": { schema: getUsersFailedSchema },
+              "application/json": { schema: failureSchema },
             },
           },
-          403: {
-            description: "403 Forbidden",
+          500: {
+            description: "500 Internal Server Error",
             content: {
-              "application/json": { schema: ForbiddenRespSchema },
+              "application/json": { schema: failureSchema },
             },
           },
         },

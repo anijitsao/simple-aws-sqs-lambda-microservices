@@ -1,11 +1,11 @@
 {
 	"openapi": "3.1.0",
 	"info": {
-		"title": "User Sticker API",
+		"title": "AWS Lambda REST APIs",
 		"version": "1.1.0"
 	},
 	"paths": {
-		"/login": {
+		"/upload": {
 			"post": {
 				"requestBody": {
 					"content": {
@@ -13,14 +13,25 @@
 							"schema": {
 								"type": "object",
 								"properties": {
-									"username": {
+									"fileName": {
 										"type": "string",
-										"description": "A unique identifier for an user",
-										"example": "arisgh7"
+										"description": "Name of the file to store in AWS S3 bucket",
+										"example": "hello.txt"
+									},
+									"fileContents": {
+										"type": "string",
+										"description": "Contents of the file",
+										"example": "This is hello world text"
+									},
+									"userId": {
+										"description": "User ID of the user uploading the file",
+										"example": "7840awuw4js568wm4nsuar5h",
+										"type": "string"
 									}
 								},
 								"required": [
-									"username"
+									"fileName",
+									"fileContents"
 								]
 							}
 						}
@@ -37,41 +48,47 @@
 										"data": {
 											"type": "object",
 											"properties": {
-												"message": {
-													"type": "string",
-													"description": "A Success message",
-													"example": "login successful"
+												"ifBucketExist": {
+													"type": "boolean",
+													"description": "If the bucket is existing",
+													"example": true
 												},
-												"userInfo": {
+												"uploadedFile": {
 													"type": "object",
 													"properties": {
-														"username": {
+														"fileName": {
 															"type": "string",
-															"description": "A unique identifier for an user",
-															"example": "arisgh7"
+															"description": "Name of the file uploaded into the S3 bucket",
+															"example": "hello.txt"
 														},
-														"name": {
+														"url": {
 															"type": "string",
-															"description": "Full name of an user",
-															"example": "Arijit Singh"
+															"description": "URL of the uploaded file",
+															"example": "https://file-uploads-bucket-s3.s3.ap-southeast-1.amazonaws.com/hello.txt"
 														}
 													},
 													"required": [
-														"username",
-														"name"
+														"fileName",
+														"url"
 													],
 													"additionalProperties": false
 												},
-												"token": {
-													"type": "string",
-													"description": "JWT token generated from Server",
-													"example": "ejaongli344lj4kk"
+												"bucketCreated": {
+													"type": "boolean",
+													"description": "If any bucket is created",
+													"example": false
+												},
+												"fileUploadStatus": {
+													"type": "number",
+													"description": "Status of the upload operation",
+													"example": 200
 												}
 											},
 											"required": [
-												"message",
-												"userInfo",
-												"token"
+												"ifBucketExist",
+												"uploadedFile",
+												"bucketCreated",
+												"fileUploadStatus"
 											],
 											"additionalProperties": false
 										}
@@ -97,7 +114,37 @@
 												"message": {
 													"type": "string",
 													"description": "A failure message",
-													"example": "User is not present"
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "500 Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
 												}
 											},
 											"required": [
@@ -117,13 +164,8 @@
 				}
 			}
 		},
-		"/getallusers": {
+		"/getcontents": {
 			"get": {
-				"security": [
-					{
-						"bearerAuth": []
-					}
-				],
 				"responses": {
 					"200": {
 						"description": "200 OK",
@@ -133,33 +175,84 @@
 									"type": "object",
 									"properties": {
 										"data": {
-											"type": "array",
-											"items": {
-												"type": "object",
-												"properties": {
-													"_id": {
-														"type": "string",
-														"description": "Unique ID of the user",
-														"example": "z68493020e4ack"
-													},
-													"name": {
-														"type": "string",
-														"description": "Full Name of the user",
-														"example": "John Doe"
-													},
-													"designation": {
-														"type": "string",
-														"description": "Designation of the user",
-														"example": "Singer"
+											"type": "object",
+											"properties": {
+												"Contents": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"Key": {
+																"type": "string",
+																"description": "Unique key/File Name in the bucket",
+																"example": "hello.txt"
+															},
+															"LastModified": {
+																"type": "string",
+																"description": "Last modified timestamp",
+																"example": "2026-12-06T13:08:01.337Z"
+															},
+															"ETag": {
+																"type": "string",
+																"description": "ETag of the file",
+																"example": "\"d135401ba2e2b3c0966364a0a1cf9056\""
+															},
+															"Size": {
+																"type": "number",
+																"description": "Size of the file in bytes",
+																"example": 66
+															},
+															"StorageClass": {
+																"type": "string",
+																"description": "Storage class of the file",
+																"example": "STANDARD"
+															},
+															"url": {
+																"type": "string",
+																"description": "URL of the file",
+																"example": "https://file-uploads-bucket-s3.s3.ap-southeast-1.amazonaws.com/2026-12-06T13:08:00.360Z.txt"
+															}
+														},
+														"required": [
+															"Key",
+															"LastModified",
+															"ETag",
+															"Size",
+															"StorageClass",
+															"url"
+														],
+														"additionalProperties": false
 													}
 												},
-												"required": [
-													"_id",
-													"name",
-													"designation"
-												],
-												"additionalProperties": false
-											}
+												"Marker": {
+													"type": "string",
+													"description": "Marker of the file in the bucket",
+													"example": ""
+												},
+												"Prefix": {
+													"type": "string",
+													"description": "Prefix of the file in the bucket",
+													"example": ""
+												},
+												"Name": {
+													"type": "string",
+													"description": "Name of the bucket",
+													"example": "invoice-bucket"
+												},
+												"IsTruncated": {
+													"type": "boolean",
+													"description": "If the result is Truncated",
+													"example": false
+												}
+											},
+											"required": [
+												"Contents",
+												"Marker",
+												"Prefix",
+												"Name",
+												"IsTruncated"
+											],
+											"additionalProperties": false
 										}
 									},
 									"required": [
@@ -182,18 +275,12 @@
 											"properties": {
 												"message": {
 													"type": "string",
-													"description": "Error message description",
+													"description": "A failure message",
 													"example": "Unable to perform the operation"
-												},
-												"error": {
-													"type": "string",
-													"description": "Error code",
-													"example": "DataBaseError"
 												}
 											},
 											"required": [
-												"message",
-												"error"
+												"message"
 											],
 											"additionalProperties": false
 										}
@@ -206,8 +293,8 @@
 							}
 						}
 					},
-					"403": {
-						"description": "403 Forbidden",
+					"500": {
+						"description": "500 Internal Server Error",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -218,8 +305,8 @@
 											"properties": {
 												"message": {
 													"type": "string",
-													"description": "Forbidden message",
-													"example": "Token Validation error"
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
 												}
 											},
 											"required": [
@@ -239,13 +326,8 @@
 				}
 			}
 		},
-		"/adduser": {
+		"/greeting": {
 			"post": {
-				"security": [
-					{
-						"bearerAuth": []
-					}
-				],
 				"requestBody": {
 					"content": {
 						"application/json": {
@@ -254,18 +336,12 @@
 								"properties": {
 									"name": {
 										"type": "string",
-										"description": "Full Name of the user",
+										"description": "Name of the user",
 										"example": "John Doe"
-									},
-									"designation": {
-										"type": "string",
-										"description": "Designation of the user",
-										"example": "Singer"
 									}
 								},
 								"required": [
-									"name",
-									"designation"
+									"name"
 								]
 							}
 						}
@@ -282,26 +358,14 @@
 										"data": {
 											"type": "object",
 											"properties": {
-												"_id": {
+												"message": {
 													"type": "string",
-													"description": "ID of the user created",
-													"example": "6b10187d489d4da155408ac3"
-												},
-												"name": {
-													"type": "string",
-													"description": "Full Name of the user",
-													"example": "John Doe"
-												},
-												"designation": {
-													"type": "string",
-													"description": "Designation of the user",
-													"example": "Singer"
+													"description": "Greeting message to the user",
+													"example": "Hello John Doe"
 												}
 											},
 											"required": [
-												"_id",
-												"name",
-												"designation"
+												"message"
 											],
 											"additionalProperties": false
 										}
@@ -326,18 +390,12 @@
 											"properties": {
 												"message": {
 													"type": "string",
-													"description": "Error message description",
+													"description": "A failure message",
 													"example": "Unable to perform the operation"
-												},
-												"error": {
-													"type": "string",
-													"description": "Error code",
-													"example": "DataBaseError"
 												}
 											},
 											"required": [
-												"message",
-												"error"
+												"message"
 											],
 											"additionalProperties": false
 										}
@@ -350,8 +408,8 @@
 							}
 						}
 					},
-					"403": {
-						"description": "403 Forbidden",
+					"500": {
+						"description": "500 Internal Server Error",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -362,8 +420,8 @@
 											"properties": {
 												"message": {
 													"type": "string",
-													"description": "Forbidden message",
-													"example": "Token Validation error"
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
 												}
 											},
 											"required": [
@@ -383,170 +441,45 @@
 				}
 			}
 		},
-		"/deleteuser": {
-			"delete": {
-				"security": [
-					{
-						"bearerAuth": []
-					}
-				],
-				"parameters": [
-					{
-						"in": "query",
-						"name": "recordId",
-						"schema": {
-							"type": "string"
-						},
-						"required": true
-					}
-				],
-				"responses": {
-					"200": {
-						"description": "200 OK",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"data": {
-											"type": "object",
-											"properties": {
-												"deletedCount": {
-													"type": "number",
-													"description": "Count of the records deleted",
-													"example": 1
-												}
-											},
-											"required": [
-												"deletedCount"
-											],
-											"additionalProperties": false
-										}
-									},
-									"required": [
-										"data"
-									],
-									"additionalProperties": false
-								}
-							}
-						}
-					},
-					"400": {
-						"description": "400 Bad Request",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"error": {
-											"type": "object",
-											"properties": {
-												"message": {
-													"type": "string",
-													"description": "Error message description",
-													"example": "Unable to perform the operation"
-												},
-												"error": {
-													"type": "string",
-													"description": "Error code",
-													"example": "DataBaseError"
-												}
-											},
-											"required": [
-												"message",
-												"error"
-											],
-											"additionalProperties": false
-										}
-									},
-									"required": [
-										"error"
-									],
-									"additionalProperties": false
-								}
-							}
-						}
-					},
-					"403": {
-						"description": "403 Forbidden",
-						"content": {
-							"application/json": {
-								"schema": {
-									"type": "object",
-									"properties": {
-										"error": {
-											"type": "object",
-											"properties": {
-												"message": {
-													"type": "string",
-													"description": "Forbidden message",
-													"example": "Token Validation error"
-												}
-											},
-											"required": [
-												"message"
-											],
-											"additionalProperties": false
-										}
-									},
-									"required": [
-										"error"
-									],
-									"additionalProperties": false
-								}
-							}
-						}
-					}
-				}
-			}
-		},
-		"/updateuser": {
-			"put": {
-				"security": [
-					{
-						"bearerAuth": []
-					}
-				],
+		"/sendMessage": {
+			"post": {
 				"requestBody": {
 					"content": {
 						"application/json": {
 							"schema": {
 								"type": "object",
 								"properties": {
-									"updateId": {
-										"type": "string",
-										"description": "Id of the record to be updated",
-										"example": "aje76930nfkll"
+									"itemPurchased": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"itemName": {
+													"type": "string",
+													"description": "Full Name of the Item purchased",
+													"example": "Madhur Sugar"
+												},
+												"qtyPurchased": {
+													"type": "string",
+													"description": "Quantity of the Item purchased",
+													"example": "7"
+												}
+											},
+											"required": [
+												"itemName",
+												"qtyPurchased"
+											]
+										}
 									},
-									"updateDoc": {
-										"type": "object",
-										"properties": {
-											"name": {
-												"type": "string",
-												"description": "Full Name of the user",
-												"example": "Arijit Singh"
-											},
-											"designation": {
-												"type": "string",
-												"description": "Designation of the user",
-												"example": "Singer"
-											},
-											"country": {
-												"type": "string",
-												"description": "Living Country of the user",
-												"example": "India"
-											}
-										},
-										"required": [
-											"name",
-											"designation",
-											"country"
-										]
+									"storeName": {
+										"type": "string",
+										"description": "Store Name from where the purchase is done",
+										"example": "Grofers"
 									}
 								},
 								"required": [
-									"updateId",
-									"updateDoc"
+									"itemPurchased",
+									"storeName"
 								]
 							}
 						}
@@ -563,14 +496,20 @@
 										"data": {
 											"type": "object",
 											"properties": {
-												"modifiedCount": {
-													"type": "number",
-													"description": "Count of the records modified",
-													"example": 1
+												"queueUrl": {
+													"type": "string",
+													"description": "URL of the SQS queue where the message is published",
+													"example": "app-fifo-queue"
+												},
+												"messageId": {
+													"type": "string",
+													"description": "Unique ID of the message",
+													"example": "uieo-llaxkel832-d790"
 												}
 											},
 											"required": [
-												"modifiedCount"
+												"queueUrl",
+												"messageId"
 											],
 											"additionalProperties": false
 										}
@@ -595,18 +534,12 @@
 											"properties": {
 												"message": {
 													"type": "string",
-													"description": "Error message description",
+													"description": "A failure message",
 													"example": "Unable to perform the operation"
-												},
-												"error": {
-													"type": "string",
-													"description": "Error code",
-													"example": "DataBaseError"
 												}
 											},
 											"required": [
-												"message",
-												"error"
+												"message"
 											],
 											"additionalProperties": false
 										}
@@ -619,8 +552,8 @@
 							}
 						}
 					},
-					"403": {
-						"description": "403 Forbidden",
+					"500": {
+						"description": "500 Internal Server Error",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -631,8 +564,8 @@
 											"properties": {
 												"message": {
 													"type": "string",
-													"description": "Forbidden message",
-													"example": "Token Validation error"
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
 												}
 											},
 											"required": [
@@ -650,15 +583,6 @@
 						}
 					}
 				}
-			}
-		}
-	},
-	"components": {
-		"securitySchemes": {
-			"bearerAuth": {
-				"type": "http",
-				"scheme": "bearer",
-				"bearerFormat": "JWT"
 			}
 		}
 	}

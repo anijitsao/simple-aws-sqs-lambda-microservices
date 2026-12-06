@@ -54,7 +54,7 @@ export async function sendMessageQueueHandler(event) {
       appQueueUrl,
       messageId: addMessageData.MessageId,
     };
-    return sendResponse(process.env.SUCCESS_CODE, res);
+    return sendResponse(process.env.SUCCESS_CODE, { data: res });
   } catch (error) {
     const res = { message: "Error occurred", error: error.toString() };
     return sendResponse(process.env.ERROR_CODE, res);
