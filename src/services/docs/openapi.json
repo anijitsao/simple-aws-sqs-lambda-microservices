@@ -1,0 +1,589 @@
+{
+	"openapi": "3.1.0",
+	"info": {
+		"title": "AWS Lambda REST APIs",
+		"version": "1.1.0"
+	},
+	"paths": {
+		"/upload": {
+			"post": {
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"fileName": {
+										"type": "string",
+										"description": "Name of the file to store in AWS S3 bucket",
+										"example": "hello.txt"
+									},
+									"fileContents": {
+										"type": "string",
+										"description": "Contents of the file",
+										"example": "This is hello world text"
+									},
+									"userId": {
+										"description": "User ID of the user uploading the file",
+										"example": "7840awuw4js568wm4nsuar5h",
+										"type": "string"
+									}
+								},
+								"required": [
+									"fileName",
+									"fileContents"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"ifBucketExist": {
+													"type": "boolean",
+													"description": "If the bucket is existing",
+													"example": true
+												},
+												"uploadedFile": {
+													"type": "object",
+													"properties": {
+														"fileName": {
+															"type": "string",
+															"description": "Name of the file uploaded into the S3 bucket",
+															"example": "hello.txt"
+														},
+														"url": {
+															"type": "string",
+															"description": "URL of the uploaded file",
+															"example": "https://file-uploads-bucket-s3.s3.ap-southeast-1.amazonaws.com/hello.txt"
+														}
+													},
+													"required": [
+														"fileName",
+														"url"
+													],
+													"additionalProperties": false
+												},
+												"bucketCreated": {
+													"type": "boolean",
+													"description": "If any bucket is created",
+													"example": false
+												},
+												"fileUploadStatus": {
+													"type": "number",
+													"description": "Status of the upload operation",
+													"example": 200
+												}
+											},
+											"required": [
+												"ifBucketExist",
+												"uploadedFile",
+												"bucketCreated",
+												"fileUploadStatus"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "500 Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/getcontents": {
+			"get": {
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"Contents": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"properties": {
+															"Key": {
+																"type": "string",
+																"description": "Unique key/File Name in the bucket",
+																"example": "hello.txt"
+															},
+															"LastModified": {
+																"type": "string",
+																"description": "Last modified timestamp",
+																"example": "2026-12-06T13:08:01.337Z"
+															},
+															"ETag": {
+																"type": "string",
+																"description": "ETag of the file",
+																"example": "\"d135401ba2e2b3c0966364a0a1cf9056\""
+															},
+															"Size": {
+																"type": "number",
+																"description": "Size of the file in bytes",
+																"example": 66
+															},
+															"StorageClass": {
+																"type": "string",
+																"description": "Storage class of the file",
+																"example": "STANDARD"
+															},
+															"url": {
+																"type": "string",
+																"description": "URL of the file",
+																"example": "https://file-uploads-bucket-s3.s3.ap-southeast-1.amazonaws.com/2026-12-06T13:08:00.360Z.txt"
+															}
+														},
+														"required": [
+															"Key",
+															"LastModified",
+															"ETag",
+															"Size",
+															"StorageClass",
+															"url"
+														],
+														"additionalProperties": false
+													}
+												},
+												"Marker": {
+													"type": "string",
+													"description": "Marker of the file in the bucket",
+													"example": ""
+												},
+												"Prefix": {
+													"type": "string",
+													"description": "Prefix of the file in the bucket",
+													"example": ""
+												},
+												"Name": {
+													"type": "string",
+													"description": "Name of the bucket",
+													"example": "invoice-bucket"
+												},
+												"IsTruncated": {
+													"type": "boolean",
+													"description": "If the result is Truncated",
+													"example": false
+												}
+											},
+											"required": [
+												"Contents",
+												"Marker",
+												"Prefix",
+												"Name",
+												"IsTruncated"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "500 Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/greeting": {
+			"post": {
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string",
+										"description": "Name of the user",
+										"example": "John Doe"
+									}
+								},
+								"required": [
+									"name"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "Greeting message to the user",
+													"example": "Hello John Doe"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "500 Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/sendMessage": {
+			"post": {
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"itemPurchased": {
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"itemName": {
+													"type": "string",
+													"description": "Full Name of the Item purchased",
+													"example": "Madhur Sugar"
+												},
+												"qtyPurchased": {
+													"type": "string",
+													"description": "Quantity of the Item purchased",
+													"example": "7"
+												}
+											},
+											"required": [
+												"itemName",
+												"qtyPurchased"
+											]
+										}
+									},
+									"storeName": {
+										"type": "string",
+										"description": "Store Name from where the purchase is done",
+										"example": "Grofers"
+									}
+								},
+								"required": [
+									"itemPurchased",
+									"storeName"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "200 OK",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"queueUrl": {
+													"type": "string",
+													"description": "URL of the SQS queue where the message is published",
+													"example": "app-fifo-queue"
+												},
+												"messageId": {
+													"type": "string",
+													"description": "Unique ID of the message",
+													"example": "uieo-llaxkel832-d790"
+												}
+											},
+											"required": [
+												"queueUrl",
+												"messageId"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"data"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "400 Bad Request",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "500 Internal Server Error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"error": {
+											"type": "object",
+											"properties": {
+												"message": {
+													"type": "string",
+													"description": "A failure message",
+													"example": "Unable to perform the operation"
+												}
+											},
+											"required": [
+												"message"
+											],
+											"additionalProperties": false
+										}
+									},
+									"required": [
+										"error"
+									],
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

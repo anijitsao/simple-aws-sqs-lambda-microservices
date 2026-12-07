@@ -1,5 +1,5 @@
-import { ListBucketsCommand } from "@aws-sdk/client-s3";
-import { s3Ops } from "../libs/s3Client.js";
+import { ListBucketsCommand, CreateBucketCommand } from "@aws-sdk/client-s3";
+import { s3Ops } from "../libs/s3.client.js";
 
 export async function checkIfBucketExists(bucketToCheck) {
   // data contains $metadata, Buckets and Owner info
@@ -12,4 +12,11 @@ export async function checkIfBucketExists(bucketToCheck) {
     }
   }
   return false;
+}
+
+export async function createBucket(bucketToCreate) {
+  const data = await s3Ops.send(
+    new CreateBucketCommand({ Bucket: bucketToCreate }),
+  );
+  return data;
 }
