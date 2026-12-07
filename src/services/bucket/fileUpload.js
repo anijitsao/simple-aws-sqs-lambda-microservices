@@ -6,9 +6,14 @@ import { s3Ops } from "../../libs/s3.client.js";
 import { checkIfBucketExists, createBucket } from "../../utils/bucket.utils.js";
 import { sendResponse } from "../../utils/response.utils.js";
 
+import { validateSchema } from "../../utils/validation.utils.js";
+import { fileUploadReqSchema } from "../../schemas/bucket.schema.js";
+
 export async function fileUploadHandler(event) {
-  const { fileName, fileContents, userId } = JSON.parse(event?.body);
   try {
+    const payload = JSON.parse(event.body);
+    validateSchema(fileUploadReqSchema, payload);
+    const { fileName, fileContents, userId } = payload;
     // check if the bucket is present
     let ifBucketExist = await checkIfBucketExists(
       process.env.FILE_UPLOAD_BUCKET,
