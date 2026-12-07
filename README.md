@@ -77,39 +77,10 @@ After successful deployment, you can invoke the deployed **functions**.
 However, to call HTTP API you can use any _supported_ REST Client like [Talend API Tester](https://chrome.google.com/webstore/detail/talend-api-tester-free-ed/aejoelaoggembcahagimdiliamlcdmfm?hl=en) with the `url` and _HTTP Verbs_ as shown in Terminal after using `serverless deploy`.
 
 ## API Listing
+To see the API documentation please use the following command.
 
-API listing is given below, -
-
-**POST** /url-of-the-deployed-lambda/sendmessage have the following input JSON
-
-```javascript
-{
-  "itemPurchased": [
-    {
-      "itemName":"Madhur Sugar",
-      "qtyPurchased":"7"
-    }
-  ],
-  "storeName": "Grofers"
-}
+```shell
+$ npm run generate:doc
 ```
 
-**GET** /url-of-the-deployed-lambda/getcontents have no input JSON
-
-**POST** /url-of-the-deployed-lambda/upload have the following input JSON
-
-```javascript
-{
-  "fileName": "hello.txt",
-  "fileContents": "This is hello world text",
-  "userId": "7840awuw4js568wm4nsuar5h" // optional
-}
-```
-
-**POST** /url-of-the-deployed-lambda/greeting have the following input JSON
-
-```javascript
-{
-  "name": "John Doe",
-}
-```
+If you deployed those functions locally, please visit [http://localhost:3000/docs](http://localhost:3000/docs) to see and play with the APIs. However, for AWS deployment please use the `/path/to/deployed/lambdas/docs` to see the same.
