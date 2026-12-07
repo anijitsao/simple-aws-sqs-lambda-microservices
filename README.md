@@ -10,9 +10,7 @@ All _logs_ for the function is kept in [AWS Cloudwatch](https://aws.amazon.com/c
 
 To use the code in this example you **must** have an valid [AWS account](https://aws.amazon.com/account/) and necessary [AWS IAM](https://aws.amazon.com/iam/) roles and _programmatic access_ to an user. You should **also** have an [AWS Simple Email Service ](https://aws.amazon.com/ses/) _Identity_ for sending Emails. [Zod](https://zod.dev/) is applied to validate request and response to lambda functions. For API documentation purpose [Scalar](https://scalar.com/products/docs/getting-started) is applied.
 
-
 ![Node JS](https://img.shields.io/badge/Node_JS-26.4.0-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![Serverless Framework](https://img.shields.io/badge/Serverless_Framework-4.48.0-FD5750?logo=serverless) ![npm](https://img.shields.io/badge/npm-12.2.2-00CA8E?logo=npm) ![AWS SDK](https://img.shields.io/badge/AWS_SDK-3.1185.0-61DAFB?logo=aws) ![Zod](https://img.shields.io/badge/Zod-4.6.7-408AFF?logo=zod) ![Scalar](https://img.shields.io/badge/Scalar-2.25.3-00B388?logo=scalar&logoColor=00B388) ![Open API](https://img.shields.io/badge/Open_API-3.1.0-6BA539?logo=openapiinitiative)
-
 
 ## Features
 
@@ -27,7 +25,7 @@ To use the code in this example you **must** have an valid [AWS account](https:/
     <code>serverless.yml</code> is used for deployment configuration.
   </li>  
   <li>
-    All the deployment is created in <a href="https://aws.amazon.com/s3/">AWS S3</a> to store the <code>.zip</code> of the function code and <a href="https://aws.amazon.com/cloudformation/">AWS CloudFormation</a> Stack. However, for local testing and development <code>serverless-offline</code> plugin is used.
+      All the deployment is created in <a href="https://aws.amazon.com/s3/">AWS S3</a> to store the <code>.zip</code> of the function code and <a href="https://aws.amazon.com/cloudformation/">AWS CloudFormation</a> Stack. However, for local testing and development <code>serverless-offline</code> plugin is used. For local testing and development or AWS S3 services <a href="https://neon.com/docs">Neon</a> is used.
   </li>
 
   <li> Basic <a href="https://aws.amazon.com/s3/">AWS S3</a> operations <code>ListBuckets, CreateBucket, PutObject, GetObject</code> are supported.</li>
