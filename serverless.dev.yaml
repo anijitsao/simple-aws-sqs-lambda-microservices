@@ -88,3 +88,9 @@ functions:
     handler: src/services/docs/servedocs.handler
     events:
       - httpApi: GET /docs
+
+  sendKafka:
+    handler: src/services/kafka/producer.handler
+    timeout: 30
+    events:
+      - httpApi: POST /send-kafka
