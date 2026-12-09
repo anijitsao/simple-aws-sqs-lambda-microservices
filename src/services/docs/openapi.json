@@ -164,7 +164,7 @@
 				}
 			}
 		},
-		"/getcontents": {
+		"/get-contents": {
 			"get": {
 				"responses": {
 					"200": {
@@ -441,7 +441,7 @@
 				}
 			}
 		},
-		"/sendMessage": {
+		"/send-message": {
 			"post": {
 				"requestBody": {
 					"content": {

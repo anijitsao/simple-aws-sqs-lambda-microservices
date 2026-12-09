@@ -8,7 +8,7 @@
     "login": "serverless login",
     "dev": "serverless offline --stage development --config serverless.dev.yaml",
     "start": "npm run login && serverless deploy --stage production --config serverless.yaml",
-    "generate:doc": "node src/services/docs/generateDoc.js"
+    "generate:doc": "node src/services/docs/generate.doc.js"
   },
   "type": "module",
   "keywords": [],

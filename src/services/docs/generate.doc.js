@@ -62,7 +62,7 @@ const document = createDocument({
         },
       },
     },
-    "/getcontents": {
+    "/get-contents": {
       get: {
         // Require the bearerAuth scheme for this endpoint
         responses: {
@@ -118,7 +118,7 @@ const document = createDocument({
       },
     },
 
-    "/sendMessage": {
+    "/send-message": {
       post: {
         requestBody: {
           content: {

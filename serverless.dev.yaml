@@ -36,6 +36,14 @@ provider:
     AWS_ACCESS_KEY_ID: ${env:AWS_ACCESS_KEY_ID}
     AWS_SECRET_ACCESS_KEY: ${env:AWS_SECRET_ACCESS_KEY}
     AWS_REGION: ${env:AWS_REGION}
+    KAFKA_SASL_USERNAME: ${env:KAFKA_SASL_USERNAME}
+    KAFKA_SASL_PASSWORD: ${env:KAFKA_SASL_PASSWORD}
+    KAFKA_SASL_MECHANISM: ${env:KAFKA_SASL_MECHANISM}
+    KAFKA_BROKER_URL: ${env:KAFKA_BROKER_URL}
+    KAFKA_CONSUMER_GROUP_ID: ${env:KAFKA_CONSUMER_GROUP_ID}
+    KAFKA_TOPIC_NAME: ${env:KAFKA_TOPIC_NAME}
+    KAFKA_SESSION_TIMEOUT: ${env:KAFKA_SESSION_TIMEOUT}
+    KAFKA_HEARTBEAT_INTERVAL: ${env:KAFKA_HEARTBEAT_INTERVAL}
 
 functions:
   fileUpload:
@@ -46,7 +54,7 @@ functions:
   listContents:
     handler: src/services/bucket/listContents.listContentsHandler
     events:
-      - httpApi: GET /getcontents
+      - httpApi: GET /get-contents
     iam:
       role:
         statements:
@@ -68,7 +76,7 @@ functions:
   sendMessage:
     handler: src/services/queue/sendMessage.sendMessageQueueHandler
     events:
-      - httpApi: POST /sendmessage
+      - httpApi: POST /send-message
 
   receiveMessage:
     handler: src/services/queue/receiveMessage.receiveMessageQueueHandler
