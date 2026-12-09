@@ -30,7 +30,7 @@ const document = createDocument({
   openapi: "3.1.0",
   info: {
     title: "AWS Lambda REST APIs",
-    version: "1.1.0",
+    version: "1.2.0",
   },
   paths: {
     "/upload": {

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { Consumer, jsonDeserializer } from "@platformatic/kafka";
+import { Consumer, stringDeserializer } from "@platformatic/kafka";
 
 import { config } from "../../libs/kafka.client.js";
 async function receiveMessage() {
@@ -7,7 +7,7 @@ async function receiveMessage() {
   try {
     consumer = new Consumer({
       ...config,
-      deserializers: jsonDeserializer,
+      deserializers: stringDeserializer,
       clientId: crypto.randomUUID(),
       groupId: process.env.KAFKA_CONSUMER_GROUP_ID,
     });
@@ -21,7 +21,13 @@ async function receiveMessage() {
     });
 
     stream.on("data", (message) => {
-      console.log("message received", message.key, " -> ", message.value);
+      const { key, value } = message;
+      console.log(
+        "message: ",
+        key.toString(),
+        " -> ",
+        JSON.parse(value.toString()),
+      );
     });
 
     stream.on("error", (err) => {
