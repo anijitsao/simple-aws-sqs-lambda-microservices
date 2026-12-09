@@ -10,7 +10,7 @@ All _logs_ for the function is kept in [AWS Cloudwatch](https://aws.amazon.com/c
 
 To use the code in this example you **must** have an valid [AWS account](https://aws.amazon.com/account/) and necessary [AWS IAM](https://aws.amazon.com/iam/) roles and _programmatic access_ to an user. You should **also** have an [AWS Simple Email Service ](https://aws.amazon.com/ses/) _Identity_ for sending Emails. [Zod](https://zod.dev/) is applied to validate request and response to lambda functions. For API documentation purpose [Scalar](https://scalar.com/products/docs/getting-started) is applied.
 
-![Node JS](https://img.shields.io/badge/Node_JS-26.4.0-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![Serverless Framework](https://img.shields.io/badge/Serverless_Framework-4.48.0-FD5750?logo=serverless) ![npm](https://img.shields.io/badge/npm-12.2.2-00CA8E?logo=npm) ![AWS SDK](https://img.shields.io/badge/AWS_SDK-3.1185.0-61DAFB?logo=aws) ![Zod](https://img.shields.io/badge/Zod-4.6.7-408AFF?logo=zod) ![Scalar](https://img.shields.io/badge/Scalar-2.25.3-00B388?logo=scalar&logoColor=00B388) ![Open API](https://img.shields.io/badge/Open_API-3.1.0-6BA539?logo=openapiinitiative)
+![Node JS](https://img.shields.io/badge/Node_JS-26.4.0-FFCD11?logo=nodedotjs&logoColor=FFCD11) ![Serverless Framework](https://img.shields.io/badge/Serverless_Framework-4.48.0-FD5750?logo=serverless) ![npm](https://img.shields.io/badge/npm-12.2.2-00CA8E?logo=npm) ![AWS SDK](https://img.shields.io/badge/AWS_SDK-3.1185.0-61DAFB?logo=aws) ![Zod](https://img.shields.io/badge/Zod-4.6.7-408AFF?logo=zod) ![Scalar](https://img.shields.io/badge/Scalar-2.25.3-00B388?logo=scalar&logoColor=00B388) ![Open API](https://img.shields.io/badge/Open_API-3.1.0-6BA539?logo=openapiinitiative) ![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-4.3.2-7D64FF?logo=apachekafka) 
 
 ## Features
 
@@ -36,11 +36,13 @@ To use the code in this example you **must** have an valid [AWS account](https:/
 7. [AWS HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop.html) are using [AWS API GateWay](https://aws.amazon.com/api-gateway/)
 8. **Three** types of events are supported namely `httpApi`, `schedule` and `sqs`.
 9. Emails are sent when the corresponing functions are invoked through **HTTP POST** request
-10. [NPM](https://www.npmjs.com/) dependencies are used for various purposes.
-11. This APIs can also be consumed by any <b>Frontend Application</b>.
+10. [NPM](https://www.npmjs.com/) dependencies are used for various purposes. <br/>
 
+11. This APIs can also be consumed by any <b>Frontend Application</b>.
 12. [Zod](https://zod.dev/) is used for validation purpose.
 13. For API documentation purpose [Scalar](https://scalar.com/products/docs/getting-started) is used. The latest specification is applied as per [Open API Initiative](https://spec.openapis.org/oas/v3.1.0.html)
+14. [Kafka](https://kafka.apache.org/44/getting-started/) is integrated for message communication. [Aiven Cloud](https://aiven.io/docs/get-started) services are used for the same and it needs to create an account.
+
 
 ## Usage
 
@@ -68,6 +70,9 @@ $ npm start
 
 # for local development and testing
 $ npm run dev
+
+# to run the Kafka local process
+$ npm run kafka:consumer
 ```
 
 ### Invocation
