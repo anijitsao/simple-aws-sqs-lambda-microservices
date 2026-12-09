@@ -36,7 +36,9 @@ To use the code in this example you **must** have an valid [AWS account](https:/
 7. [AWS HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop.html) are using [AWS API GateWay](https://aws.amazon.com/api-gateway/)
 8. **Three** types of events are supported namely `httpApi`, `schedule` and `sqs`.
 9. Emails are sent when the corresponing functions are invoked through **HTTP POST** request
-10. [NPM](https://www.npmjs.com/) dependencies are used for various purposes. <br/>
+10. [NPM](https://www.npmjs.com/) dependencies are used for various purposes. 
+
+<br>
 
 11. This APIs can also be consumed by any <b>Frontend Application</b>.
 12. [Zod](https://zod.dev/) is used for validation purpose.

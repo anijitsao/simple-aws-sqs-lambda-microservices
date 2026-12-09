@@ -23,7 +23,12 @@ export async function handler(event) {
         {
           topic: process.env.KAFKA_TOPIC_NAME,
           key: `${username}`,
-          value: JSON.stringify({ itemPurchased, storeName }),
+          value: JSON.stringify({
+            itemPurchased,
+            storeName,
+            messageId: crypto.randomUUID(),
+            timestamp: new Date().toISOString(),
+          }),
           headers: { source: "web-app" },
         },
       ],
